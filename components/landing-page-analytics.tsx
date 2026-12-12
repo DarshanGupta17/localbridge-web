@@ -67,6 +67,7 @@ export function LandingPageAnalytics() {
         return
       }
       if (interactive.closest('.contact-form-embed')) return
+      if (interactive.closest('[data-wk-bmc]')) return
 
       const section = nearestSectionId(interactive)
       trackWidgetKraftEvent('click', clickLabel(interactive), {

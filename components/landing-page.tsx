@@ -6,6 +6,7 @@ import { BridgeDiagram } from '@/components/bridge-diagram'
 import { FooterContactWidget } from '@/components/footer-contact-widget'
 import { LaunchOrbit } from '@/components/launch-orbit'
 import { LandingPageAnalytics } from '@/components/landing-page-analytics'
+import { BuyMeCoffeeButton, BuyMeCoffeeTimedBanner } from '@/components/buy-me-coffee'
 import { RotatingAI } from '@/components/rotating-ai'
 
 const VSCODE_MARKETPLACE_URL =
@@ -111,7 +112,8 @@ export function LandingPage() {
       }
     }
   }, [])
-  return <div className="site-shell">
+  return <>
+  <div className="site-shell">
     <LandingPageAnalytics />
     <div className="site-header">
       <a
@@ -164,14 +166,17 @@ export function LandingPage() {
             <p className="hero-trust-detail">No LocalBridge server. No code or secrets sent to us. Secrets are stored in VS Code Secret Storage.</p>
           </div>
           <div className="hero-actions">
-            <a
-              className="button button-dark"
-              href={VSCODE_MARKETPLACE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              INSTALL EXTENSION <ArrowUpRight />
-            </a>
+            <div className="hero-cta-row">
+              <a
+                className="button button-dark"
+                href={VSCODE_MARKETPLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                INSTALL EXTENSION <ArrowUpRight />
+              </a>
+              <BuyMeCoffeeButton />
+            </div>
             <div className="hero-quick-links">
               <a className="text-link" href="#how-it-works">SEE HOW IT WORKS <ArrowDown /></a>
               <a className="text-link" href="#newsletter" onClick={scrollToNewsletter}>
@@ -228,6 +233,7 @@ export function LandingPage() {
               <span>LocalBridge</span>
             </a>
             <p className="footer-tagline">Connect your web-based AI agents to your local codebase.</p>
+            <BuyMeCoffeeButton variant="footer" />
             <div className="footer-social-icons" aria-label="Social links">
               <a href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
                 <IconX />
@@ -292,4 +298,6 @@ export function LandingPage() {
       </div>
     </footer>
   </div>
+  <BuyMeCoffeeTimedBanner />
+  </>
 }
